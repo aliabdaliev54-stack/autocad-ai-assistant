@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AutoCAD AI Assistant — Qazaq Alemi</title>
+  <title>AutoCAD AI Assistant — Qazaq Alemi (2–3 бөлме)</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -23,7 +23,7 @@
       line-height: 1.5;
       padding: 20px;
     }
-    .container { max-width: 1220px; margin: 0 auto; }
+    .container { max-width: 1240px; margin: 0 auto; }
     header {
       display: flex;
       flex-wrap: wrap;
@@ -47,7 +47,7 @@
       border: 1px solid var(--border);
     }
     .api-bar input {
-      width: 230px;
+      width: 220px;
       background: var(--panel-2);
       color: var(--text);
       border: 1px solid var(--border);
@@ -83,12 +83,7 @@
       font-size: 1.02rem;
       margin-bottom: 10px;
       color: #e2e8f0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
     }
-
-    /* Чат ассистента */
     .chat-box {
       background: var(--panel-2);
       border: 1px solid var(--border);
@@ -108,22 +103,10 @@
       font-size: 0.92rem;
       white-space: pre-wrap;
     }
-    .msg.user {
-      align-self: flex-end;
-      background: #0284c7;
-      color: #ffffff;
-    }
-    .msg.ai {
-      align-self: flex-start;
-      background: #1e293b;
-      border: 1px solid var(--border);
-      color: #e2e8f0;
-    }
+    .msg.user { align-self: flex-end; background: #0284c7; color: #fff; }
+    .msg.ai { align-self: flex-start; background: #1e293b; border: 1px solid var(--border); color: #e2e8f0; }
 
-    .input-row {
-      display: flex;
-      gap: 8px;
-    }
+    .input-row { display: flex; gap: 8px; }
     input[type="text"] {
       flex: 1;
       background: var(--panel-2);
@@ -173,7 +156,7 @@
     .layers label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
     svg {
       width: 100%;
-      height: 250px;
+      height: 260px;
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -202,9 +185,8 @@
     <header>
       <div>
         <h1>AutoCAD AI Assistant — Qazaq Alemi</h1>
-        <p>Еркін сұхбат + AutoCAD жоспар генераторы (.lsp)</p>
+        <p>Еркін сұхбат + 2–3 бөлмелі жоспар (2D SVG &amp; AutoLISP .lsp)</p>
       </div>
-
       <div class="api-bar">
         <span id="modeBadge" class="badge local">Кілт енгізілмеген</span>
         <input type="password" id="apiKeyInput" placeholder="Gemini API Key (AIza...)" />
@@ -213,26 +195,24 @@
     </header>
 
     <div class="grid">
-      <!-- ЛЕВАЯ КОЛОНКА: ЖИВОЙ ИИ-ЧАТ -->
       <div class="card">
         <h2>1. ЖИ-көмекшімен сұхбат</h2>
         <div id="chatBox" class="chat-box">
-          <div class="msg ai">Сәлем! Мен AutoCAD AI Assistant көмекшісімін. Кез келген сұрақ қойсаңыз болады немесе бөлме жоспарын сипаттаңыз — мен сызба мен .lsp скриптін жасап беремін!</div>
+          <div class="msg ai">Сәлем! Мен енді бір бөлме ғана емес, 2–3 бөлмеден тұратын жоспарды да сыза аламын. Мысалы: «3 бөлме: қонақ бөлме 4х5 м, жатын бөлме 3х5 м оң жағында, асүй 7х3 м солтүстікте».</div>
         </div>
 
         <div class="input-row">
-          <input type="text" id="chatInput" placeholder="Хабарлама жазыңыз (мысалы: Сәлем, қалайсың? немесе 6х9 м бөлме...)" onkeydown="if(event.key==='Enter') sendMessage()" />
+          <input type="text" id="chatInput" placeholder="Хабарлама жазыңыз немесе 2–3 бөлмені сипаттаңыз..." onkeydown="if(event.key==='Enter') sendMessage()" />
           <button id="sendBtn" onclick="sendMessage()">Жіберу</button>
         </div>
 
         <div class="quick-pills">
-          <button onclick="sendQuick('Сәлем! Қалайсың? Не істей аласың?')">«Сәлем! Қалайсың?»</button>
-          <button onclick="sendQuick('6х9 м бөлме, қабырға 380 мм, солтүстік қабырғада 1,5 м терезе, оңтүстікте 0,9 м есік')">Толық бөлме сызу</button>
-          <button onclick="sendQuick('5х7 м бөлме, солтүстікте терезе, оңтүстікте есік')">Ені жоқ мысал (сұрақ)</button>
+          <button onclick="sendQuick('Сәлем! Қалайсың?')">«Сәлем! Қалайсың?»</button>
+          <button onclick="sendQuick('2 бөлме: бөлме 1 өлшемі 5х4 м, солтүстігінде 1,5 м терезе; бөлме 2 өлшемі 4х4 м оң жағында, оңтүстігінде 0,9 м есік')">2 бөлмелі жоспар</button>
+          <button onclick="sendQuick('3 бөлме: қонақ бөлме 4х5 м, жатын бөлме 3х5 м шығысында, асүй 7х3 м солтүстігінде, қабырға 380 мм')">3 бөлмелі жоспар</button>
         </div>
       </div>
 
-      <!-- ПРАВАЯ КОЛОНКА: 2D ПРЕВЬЮ И КОД -->
       <div class="card">
         <h2>2. 2D CAD алдын ала көрінісі және AutoLISP</h2>
         <div class="layers">
@@ -241,7 +221,7 @@
           <label><input type="checkbox" id="lyrDoors" checked onchange="renderAll()" /> DOORS</label>
           <label><input type="checkbox" id="lyrDims" checked onchange="renderAll()" /> DIMS</label>
         </div>
-        <svg id="planSvg" viewBox="0 0 500 250"></svg>
+        <svg id="planSvg" viewBox="0 0 520 260"></svg>
 
         <div class="tabs">
           <div style="display:flex; gap:6px;">
@@ -259,34 +239,55 @@
     const MODEL_ID = "gemini-3.5-flash-lite";
     const STORAGE_KEY = "qazaq_alemi_gemini_key";
 
-    const SYSTEM_PROMPT = `Сен «Qazaq Alemi» командасы жасаған «AutoCAD AI Assistant» атты мейірімді әрі білікті ЖИ-көмекшісің. Қазақ және орыс тілдерінде еркін сөйлесесің.
+    const SYSTEM_PROMPT = `Сен «Qazaq Alemi» командасының «AutoCAD AI Assistant» ЖИ-көмекшісісің. Қазақ және орыс тілдерінде еркін сөйлесесің және 1-ден 3 бөлмеге дейінгі 2D қабат жоспарының құрылымын құрастырасың.
 
-Сенің екі режимің бар, әрқашан ТЕК ТАЗА JSON қайтар (markdown белгілерінсіз):
+Әрқашан ТЕК ТАЗА JSON қайтар (markdown-сыз):
 {
-  "reply": "пайдаланушыға жылы, табиғи жауап немесе нақтылау сұрағы",
+  "reply": "пайдаланушыға табиғи жауап немесе нақтылау сұрағы",
   "has_plan": true немесе false,
   "plan": {
-    "room": {"width_m": number | null, "length_m": number | null},
     "wall_thickness_mm": number | null,
-    "openings": [{"type": "window" | "door", "wall": "N" | "S" | "E" | "W", "width_m": number | null, "offset_m": number | null}]
+    "rooms": [
+      {
+        "name": "Бөлме 1",
+        "x_m": 0,
+        "y_m": 0,
+        "width_m": 4,
+        "length_m": 5
+      }
+    ],
+    "openings": [
+      {
+        "room_index": 0,
+        "type": "window" | "door",
+        "wall": "N" | "S" | "E" | "W",
+        "width_m": 1.5,
+        "offset_m": null
+      }
+    ]
   }
 }
 
 Ережелер:
-1. Егер пайдаланушы жай амандасса («сәлем», «привет», «қалайсың», «как дела») немесе сұрақ қойса: "reply" өрісіне табиғи, достық жауап жаз, ал "has_plan": false, "plan": null қой.
-2. Егер пайдаланушы бөлме/ғимарат сызбасын сипаттаса (немесе алдыңғы нақтылау сұрағына өлшеммен жауап берсе):
-   - "has_plan": true қой.
-   - width_m — Шығыс-Батыс (X), length_m — Солтүстік-Оңтүстік (Y). N=солтүстік, S=оңтүстік, E=шығыс, W=батыс.
-   - Егер есік/терезе ені сияқты маңызды мән жетіспесе, ойдан қоспа (null қой) және "reply" ішінде қысқа нақтылау сұрағын қой (мысалы: «Оңтүстік қабырғадағы есіктің ені қандай? (мысалы, 0,9 м)»).
-   - Егер бәрі жеткілікті болса, "reply" ішінде сызба дайын екенін және оны plan.lsp ретінде жүктеп, AutoCAD-та APPLOAD -> DRAWPLAN арқылы іске қосуға болатынын айт.`;
+1. Жай сәлемдесу немесе сұрақ болса: "has_plan": false, "plan": null.
+2. Бөлмелер сипатталса (2-3 бөлме):
+   - Әр бөлменің сол төменгі бұрышының координаталарын (x_m, y_m) метрмен есепте: бірінші бөлме әдетте (0, 0), оң жағындағы бөлме x_m = алдыңғының x_m + width_m, солтүстігіндегісі y_m = төменгісінің y_m + length_m.
+   - width_m — X (батыс-шығыс), length_m — Y (оңтүстік-солтүстік).
+   - N=солтүстік, S=оңтүстік, E=шығыс, W=батыс.
+   - Егер маңызды өлшем жетіспесе, ойдан қоспай, "reply" ішінде сұра.`;
 
     let chatHistory = [];
     let currentPlan = {
-      room: { width_m: 6, length_m: 9 },
       wall_thickness_mm: 380,
+      rooms: [
+        { name: "Бөлме 1", x_m: 0, y_m: 0, width_m: 4, length_m: 5 },
+        { name: "Бөлме 2", x_m: 4, y_m: 0, width_m: 3, length_m: 5 },
+        { name: "Бөлме 3", x_m: 0, y_m: 5, width_m: 7, length_m: 3 }
+      ],
       openings: [
-        { type: "window", wall: "N", width_m: 1.5, offset_m: null },
-        { type: "door", wall: "S", width_m: 0.9, offset_m: null }
+        { room_index: 0, type: "window", wall: "W", width_m: 1.5, offset_m: null },
+        { room_index: 1, type: "door", wall: "S", width_m: 0.9, offset_m: null },
+        { room_index: 2, type: "window", wall: "N", width_m: 1.8, offset_m: null }
       ]
     };
     let currentLsp = "";
@@ -302,7 +303,7 @@
       const key = document.getElementById("apiKeyInput").value.trim();
       if (key) {
         localStorage.setItem(STORAGE_KEY, key);
-        appendMsg("ai", "API кілті сәтті сақталды! Енді маған кез келген сұрақ қоя аласыз.");
+        appendMsg("ai", "API кілті сақталды! 2–3 бөлмелі жоспарды сипаттап көріңіз.");
       } else {
         localStorage.removeItem(STORAGE_KEY);
       }
@@ -340,7 +341,7 @@
 
       const apiKey = (localStorage.getItem(STORAGE_KEY) || "").trim();
       if (!apiKey) {
-        appendMsg("ai", "Алдымен жоғарғы оң жақ бұрышқа Gemini API кілтіңізді енгізіп, «Сақтау» батырмасын басыңыз.");
+        appendMsg("ai", "Жоғарғы оң жаққа Gemini API кілтін енгізіп, «Сақтау» батырмасын басыңыз.");
         return;
       }
 
@@ -356,7 +357,7 @@
             systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
             contents: chatHistory.slice(-10),
             generationConfig: {
-              temperature: 0.4,
+              temperature: 0.3,
               responseMimeType: "application/json"
             }
           })
@@ -372,71 +373,85 @@
         const cleaned = raw.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
         const parsed = JSON.parse(cleaned);
 
-        const replyText = parsed.reply || "Түсіндім!";
-        appendMsg("ai", replyText);
+        appendMsg("ai", parsed.reply || "Түсіндім!");
         chatHistory.push({ role: "model", parts: [{ text: cleaned }] });
 
-        if (parsed.has_plan && parsed.plan) {
+        if (parsed.has_plan && parsed.plan && Array.isArray(parsed.plan.rooms) && parsed.plan.rooms.length > 0) {
           currentPlan = parsed.plan;
           currentLsp = buildAutoLisp(currentPlan);
           renderAll();
         }
       } catch (e) {
-        appendMsg("ai", `Қате орын алды: ${e.message}. API кілтіңізді немесе модель атауын тексеріңіз.`);
+        appendMsg("ai", `Қате: ${e.message}`);
       } finally {
         btn.disabled = false;
       }
     }
 
     function buildAutoLisp(data) {
-      const wMm = Math.round((data.room?.width_m || 6) * 1000);
-      const lMm = Math.round((data.room?.length_m || 9) * 1000);
       const tMm = data.wall_thickness_mm || 380;
+      const rooms = data.rooms || [];
+      const openings = data.openings || [];
 
       const lines = [
-        ";;; AutoCAD AI Assistant — Qazaq Alemi (DRAWPLAN)",
-        "(defun c:DRAWPLAN (/ w l t_wall old_os)",
+        ";;; AutoCAD AI Assistant — Qazaq Alemi Multi-Room (DRAWPLAN)",
+        "(defun c:DRAWPLAN (/ t_wall old_os)",
         "  (setq old_os (getvar \"OSMODE\"))",
         "  (setvar \"OSMODE\" 0)",
-        `  (setq w ${wMm}.0 l ${lMm}.0 t_wall ${tMm}.0)`,
+        `  (setq t_wall ${tMm}.0)`,
         "  (command \"_-LAYER\" \"M\" \"WALLS\" \"C\" \"7\" \"\" \"\")",
         "  (command \"_-LAYER\" \"M\" \"WINDOWS\" \"C\" \"4\" \"\" \"\")",
         "  (command \"_-LAYER\" \"M\" \"DOORS\" \"C\" \"2\" \"\" \"\")",
-        "  (command \"_-LAYER\" \"M\" \"DIMS\" \"C\" \"3\" \"\" \"\")",
-        "  (setvar \"CLAYER\" \"WALLS\")",
-        "  (command \"_.RECTANG\" (list 0.0 0.0) (list w l))"
+        "  (command \"_-LAYER\" \"M\" \"DIMS\" \"C\" \"3\" \"\" \"\")"
       ];
 
-      (data.openings || []).forEach((op, idx) => {
-        const wMeters = op.width_m || (op.type === "window" ? 1.5 : 0.9);
-        const ow = Math.round(wMeters * 1000);
+      rooms.forEach((rm, idx) => {
+        const x0 = Math.round((rm.x_m || 0) * 1000);
+        const y0 = Math.round((rm.y_m || 0) * 1000);
+        const x1 = x0 + Math.round((rm.width_m || 4) * 1000);
+        const y1 = y0 + Math.round((rm.length_m || 4) * 1000);
+        lines.push(`  ; Room #${idx + 1}: ${rm.name || "Room"}`);
+        lines.push("  (setvar \"CLAYER\" \"WALLS\")");
+        lines.push(`  (command \"_.RECTANG\" (list ${x0}.0 ${y0}.0) (list ${x1}.0 ${y1}.0))`);
+        lines.push("  (setvar \"CLAYER\" \"DIMS\")");
+        lines.push(`  (command \"_.DIMLINEAR\" (list ${x0}.0 ${y0}.0) (list ${x1}.0 ${y0}.0) (list ${x0}.0 ${(y0 - 450).toFixed(1)}))`);
+      });
+
+      openings.forEach((op, idx) => {
+        const rm = rooms[op.room_index] || rooms[0];
+        if (!rm) return;
+        const x0 = (rm.x_m || 0) * 1000;
+        const y0 = (rm.y_m || 0) * 1000;
+        const wMm = (rm.width_m || 4) * 1000;
+        const lMm = (rm.length_m || 4) * 1000;
+        const ow = ((op.width_m || (op.type === "window" ? 1.5 : 0.9)) * 1000);
         const layer = op.type === "window" ? "WINDOWS" : "DOORS";
-        lines.push(`  ; Opening #${idx + 1}: ${op.type} on ${op.wall}, width=${ow} mm`);
+        const offset = op.offset_m != null ? op.offset_m * 1000 : null;
+
+        lines.push(`  ; Opening #${idx + 1}: ${op.type} (${op.wall})`);
         lines.push(`  (setvar \"CLAYER\" \"${layer}\")`);
+
         if (op.wall === "N") {
-          const cx = wMm / 2.0;
-          lines.push(`  (command \"_.LINE\" (list ${(cx - ow / 2).toFixed(1)} ${lMm.toFixed(1)}) (list ${(cx + ow / 2).toFixed(1)} ${lMm.toFixed(1)}) \"\")`);
+          const sx = offset != null ? x0 + offset : x0 + wMm / 2 - ow / 2;
+          lines.push(`  (command \"_.LINE\" (list ${sx.toFixed(1)} ${(y0 + lMm).toFixed(1)}) (list ${(sx + ow).toFixed(1)} ${(y0 + lMm).toFixed(1)}) \"\")`);
         } else if (op.wall === "S") {
-          const cx = wMm / 2.0;
-          lines.push(`  (command \"_.LINE\" (list ${(cx - ow / 2).toFixed(1)} 0.0) (list ${(cx + ow / 2).toFixed(1)} 0.0) \"\")`);
+          const sx = offset != null ? x0 + offset : x0 + wMm / 2 - ow / 2;
+          lines.push(`  (command \"_.LINE\" (list ${sx.toFixed(1)} ${y0.toFixed(1)}) (list ${(sx + ow).toFixed(1)} ${y0.toFixed(1)}) \"\")`);
         } else if (op.wall === "E") {
-          const cy = lMm / 2.0;
-          lines.push(`  (command \"_.LINE\" (list ${wMm.toFixed(1)} ${(cy - ow / 2).toFixed(1)}) (list ${wMm.toFixed(1)} ${(cy + ow / 2).toFixed(1)}) \"\")`);
+          const sy = offset != null ? y0 + offset : y0 + lMm / 2 - ow / 2;
+          lines.push(`  (command \"_.LINE\" (list ${(x0 + wMm).toFixed(1)} ${sy.toFixed(1)}) (list ${(x0 + wMm).toFixed(1)} ${(sy + ow).toFixed(1)}) \"\")`);
         } else {
-          const cy = lMm / 2.0;
-          lines.push(`  (command \"_.LINE\" (list 0.0 ${(cy - ow / 2).toFixed(1)}) (list 0.0 ${(cy + ow / 2).toFixed(1)}) \"\")`);
+          const sy = offset != null ? y0 + offset : y0 + lMm / 2 - ow / 2;
+          lines.push(`  (command \"_.LINE\" (list ${x0.toFixed(1)} ${sy.toFixed(1)}) (list ${x0.toFixed(1)} ${(sy + ow).toFixed(1)}) \"\")`);
         }
       });
 
-      lines.push("  (setvar \"CLAYER\" \"DIMS\")");
-      lines.push("  (command \"_.DIMLINEAR\" (list 0.0 0.0) (list w 0.0) (list 0.0 -600.0))");
-      lines.push("  (command \"_.DIMLINEAR\" (list 0.0 0.0) (list 0.0 l) (list -600.0 0.0))");
       lines.push("  (setvar \"CLAYER\" \"WALLS\")");
       lines.push("  (setvar \"OSMODE\" old_os)");
-      lines.push("  (princ \"\\nDRAWPLAN сәтті орындалды.\")");
+      lines.push("  (princ \"\\nDRAWPLAN орындалды.\")");
       lines.push("  (princ)");
       lines.push(")");
-      lines.push("(princ \"\\nAutoCAD AI Assistant жүктелді. Команда: DRAWPLAN\")");
+      lines.push("(princ \"\\nЖүктелді. Команда: DRAWPLAN\")");
       lines.push("(princ)");
       return lines.join("\n");
     }
@@ -447,8 +462,7 @@
     }
 
     function renderCode() {
-      const out = document.getElementById("codeOutput");
-      out.textContent = activeTab === "json"
+      document.getElementById("codeOutput").textContent = activeTab === "json"
         ? JSON.stringify(currentPlan, null, 2)
         : currentLsp;
     }
@@ -456,44 +470,90 @@
     function renderAll() {
       renderCode();
       const svg = document.getElementById("planSvg");
-      const wM = currentPlan.room?.width_m || 6;
-      const lM = currentPlan.room?.length_m || 9;
-      const scale = Math.min(340 / wM, 170 / lM);
-      const rw = wM * scale;
-      const rl = lM * scale;
-      const x0 = (500 - rw) / 2;
-      const y0 = (250 - rl) / 2;
+      const rooms = currentPlan.rooms || [];
+      if (!rooms.length) {
+        svg.innerHTML = "";
+        return;
+      }
+
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      rooms.forEach(r => {
+        const x0 = r.x_m || 0;
+        const y0 = r.y_m || 0;
+        const x1 = x0 + (r.width_m || 4);
+        const y1 = y0 + (r.length_m || 4);
+        minX = Math.min(minX, x0);
+        minY = Math.min(minY, y0);
+        maxX = Math.max(maxX, x1);
+        maxY = Math.max(maxY, y1);
+      });
+
+      const totalW = Math.max(maxX - minX, 1);
+      const totalL = Math.max(maxY - minY, 1);
+      const scale = Math.min(420 / totalW, 180 / totalL);
+      const originX = (520 - totalW * scale) / 2;
+      const originY = (245 - totalL * scale) / 2;
+
+      const toSvgX = m => originX + (m - minX) * scale;
+      const toSvgY = m => originY + (maxY - m) * scale;
 
       const showWalls = document.getElementById("lyrWalls").checked;
       const showWin = document.getElementById("lyrWindows").checked;
       const showDoor = document.getElementById("lyrDoors").checked;
       const showDims = document.getElementById("lyrDims").checked;
 
-      let parts = [];
-      if (showWalls) {
-        parts.push(`<rect x="${x0}" y="${y0}" width="${rw}" height="${rl}" fill="none" stroke="#f8fafc" stroke-width="5" />`);
-      }
+      const parts = [];
+
+      rooms.forEach((r, idx) => {
+        const x0 = r.x_m || 0;
+        const y0 = r.y_m || 0;
+        const w = r.width_m || 4;
+        const l = r.length_m || 4;
+        const sx = toSvgX(x0);
+        const sy = toSvgY(y0 + l);
+        const sw = w * scale;
+        const sh = l * scale;
+
+        if (showWalls) {
+          parts.push(`<rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" fill="rgba(56,189,248,0.05)" stroke="#f8fafc" stroke-width="3.5" />`);
+        }
+        parts.push(`<text x="${sx + sw / 2}" y="${sy + sh / 2}" fill="#cbd5e1" font-size="11" text-anchor="middle">${r.name || "Бөлме " + (idx + 1)} (${w}×${l}м)</text>`);
+
+        if (showDims) {
+          parts.push(`<text x="${sx + sw / 2}" y="${sy + sh + 14}" fill="#4ade80" font-size="10" text-anchor="middle">${w} м</text>`);
+        }
+      });
 
       (currentPlan.openings || []).forEach(op => {
         if (op.type === "window" && !showWin) return;
         if (op.type === "door" && !showDoor) return;
+        const rm = rooms[op.room_index] || rooms[0];
+        if (!rm) return;
+        const x0 = rm.x_m || 0;
+        const y0 = rm.y_m || 0;
+        const w = rm.width_m || 4;
+        const l = rm.length_m || 4;
         const ow = (op.width_m || (op.type === "window" ? 1.5 : 0.9)) * scale;
         const color = op.type === "window" ? "#38bdf8" : "#facc15";
+
         if (op.wall === "N") {
-          parts.push(`<line x1="${x0 + rw / 2 - ow / 2}" y1="${y0}" x2="${x0 + rw / 2 + ow / 2}" y2="${y0}" stroke="${color}" stroke-width="6" />`);
+          const cx = toSvgX(x0 + w / 2);
+          const cy = toSvgY(y0 + l);
+          parts.push(`<line x1="${cx - ow / 2}" y1="${cy}" x2="${cx + ow / 2}" y2="${cy}" stroke="${color}" stroke-width="5" />`);
         } else if (op.wall === "S") {
-          parts.push(`<line x1="${x0 + rw / 2 - ow / 2}" y1="${y0 + rl}" x2="${x0 + rw / 2 + ow / 2}" y2="${y0 + rl}" stroke="${color}" stroke-width="6" />`);
+          const cx = toSvgX(x0 + w / 2);
+          const cy = toSvgY(y0);
+          parts.push(`<line x1="${cx - ow / 2}" y1="${cy}" x2="${cx + ow / 2}" y2="${cy}" stroke="${color}" stroke-width="5" />`);
         } else if (op.wall === "E") {
-          parts.push(`<line x1="${x0 + rw}" y1="${y0 + rl / 2 - ow / 2}" x2="${x0 + rw}" y2="${y0 + rl / 2 + ow / 2}" stroke="${color}" stroke-width="6" />`);
+          const cx = toSvgX(x0 + w);
+          const cy = toSvgY(y0 + l / 2);
+          parts.push(`<line x1="${cx}" y1="${cy - ow / 2}" x2="${cx}" y2="${cy + ow / 2}" stroke="${color}" stroke-width="5" />`);
         } else {
-          parts.push(`<line x1="${x0}" y1="${y0 + rl / 2 - ow / 2}" x2="${x0}" y2="${y0 + rl / 2 + ow / 2}" stroke="${color}" stroke-width="6" />`);
+          const cx = toSvgX(x0);
+          const cy = toSvgY(y0 + l / 2);
+          parts.push(`<line x1="${cx}" y1="${cy - ow / 2}" x2="${cx}" y2="${cy + ow / 2}" stroke="${color}" stroke-width="5" />`);
         }
       });
-
-      if (showDims) {
-        parts.push(`<text x="${x0 + rw / 2}" y="${y0 + rl + 20}" fill="#4ade80" font-size="12" text-anchor="middle">${wM} м</text>`);
-        parts.push(`<text x="${x0 - 12}" y="${y0 + rl / 2}" fill="#4ade80" font-size="12" text-anchor="end">${lM} м</text>`);
-      }
 
       svg.innerHTML = parts.join("");
     }
